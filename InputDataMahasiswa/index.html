@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Input Data Mahasiswa</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gray-100 flex justify-center items-center min-h-screen font-sans">
+
+  <div class="bg-white shadow-xl rounded-2xl p-8 grid grid-cols-2 gap-8 w-[90%] max-w-6xl">
+
+    <!-- Kolom Kiri: Form Input -->
+    <div>
+      <h2 class="text-lg font-semibold text-gray-800 border-b pb-2 mb-4">Input Data</h2>
+
+      <form id="formMahasiswa" class="space-y-5">
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 mb-1">Nama Lengkap</label>
+          <input id="nama" type="text" placeholder="Masukkan nama" class="input-box" required>
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 mb-1">NIM</label>
+          <input id="nim" type="text" placeholder="20xxxxxxxxxxx" class="input-box" required>
+        </div>
+
+<div>
+  <label class="block text-sm font-semibold text-gray-700 mb-1">Semester</label>
+  <select id="semester" class="input-box" required>
+    <option value="">-- Pilih Semester --</option>
+    <option value="1">Semester 1</option>
+    <option value="2">Semester 2</option>
+    <option value="3">Semester 3</option>
+    <option value="4">Semester 4</option>
+    <option value="5">Semester 5</option>
+    <option value="6">Semester 6</option>
+    <option value="7">Semester 7</option>
+    <option value="8">Semester 8</option>
+    <option value="9">Semester 9</option>
+    <option value="10">Semester 10</option>
+    <option value="11">Semester 11</option>
+    <option value="12">Semester 12</option>
+    <option value="13">Semester 13</option>
+    <option value="14">Semester 14</option>
+  </select>
+</div>
+
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 mb-1">Program Studi</label>
+          <select id="prodi" class="input-box" required>
+            <option value="">-- Pilih --</option>
+            <option value="TI">Teknik Informatika</option>
+            <option value="SI">Sistem Informasi</option>
+            <option value="DKV">Desain Komunikasi Visual</option>
+            <option value="MI">Manajemen Informatika</option>
+            <option value="KA">Komputer Akuntansi</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 mb-1">Email</label>
+          <input id="email" type="email" placeholder="NIM@umkt.ac.id" class="input-box" required>
+        </div>
+
+        <button type="submit" class="btn-submit">KIRIM DATA</button>
+        <p class="text-sm text-gray-500 italic mt-2">*Isi data Mahasiswa dengan benar</p>
+      </form>
+    </div>
+
+    <!-- Kolom Kanan: Informasi & Tabel -->
+    <div>
+      <h2 class="text-lg font-semibold text-gray-800 border-b pb-2 mb-4">Informasi Pengiriman</h2>
+
+      <div class="bg-gray-100 border border-gray-200 rounded-lg p-4 text-gray-700 text-sm mb-8">
+        <p class="font-semibold mb-2">Apa yang terjadi saat Anda klik "Kirim Data"?</p>
+        <ul class="list-disc list-inside leading-relaxed space-y-1">
+          <li>Data akan ditampilkan di Console</li>
+          <li>Data disimpan di array</li>
+          <li>Tabel data akan diperbarui</li>
+          <li>Form akan dikosongkan kembali</li>
+        </ul>
+      </div>
+
+      <h2 class="text-lg font-semibold text-gray-800 border-b pb-2 mb-3">Tabel Mahasiswa</h2>
+
+      <table class="w-full text-sm border border-gray-300 rounded-lg overflow-hidden">
+        <thead class="bg-gray-200 text-gray-800 font-semibold">
+          <tr>
+            <th class="border py-2 px-3">NO</th>
+            <th class="border py-2 px-3">NAMA</th>
+            <th class="border py-2 px-3">INFO</th>
+          </tr>
+        </thead>
+        <tbody id="tabelMahasiswa" class="text-gray-700">
+          <!-- Data tampil di sini -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+
+<script>
+  const form = document.querySelector("#formMahasiswa");
+  const tableBody = document.querySelector("#tabelMahasiswa");
+  const mahasiswa = [];
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    const nama = document.querySelector("#nama").value;
+    const nim = document.querySelector("#nim").value;
+    const semester = document.querySelector("#semester").value;
+    const prodi = document.querySelector("#prodi").value;
+    const email = document.querySelector("#email").value;
+
+    const data = { nama, nim, semester, prodi, email };
+    mahasiswa.push(data);
+    console.log(mahasiswa);
+
+    updateTable();
+    form.reset();
+  });
+
+  function updateTable() {
+    tableBody.innerHTML = "";
+    mahasiswa.forEach((mhs, index) => {
+      const row = document.createElement("tr");
+      row.innerHTML = `
+        <td class="border px-4 py-2 text-center">${index + 1}</td>
+        <td class="border px-4 py-2">${mhs.nama}</td>
+        <td class="border px-4 py-2">
+          <div class="text-sm text-gray-700">
+            NIM: ${mhs.nim}<br>
+            Semester: ${mhs.semester}<br>
+            Prodi: ${mhs.prodi}<br>
+            Email: ${mhs.email}
+          </div>
+        </td>
+      `;
+      tableBody.appendChild(row);
+    });
+  }
+</script>
+</script>
+</body>
+</html>

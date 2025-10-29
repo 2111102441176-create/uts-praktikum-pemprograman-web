@@ -1,0 +1,34 @@
+/* style.css */
+
+/* Input dan Select */
+.input-box {
+  width: 100%;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid #d1d5db;
+  border-radius: 0.5rem;
+  outline: none;
+  font-size: 0.9rem;
+  transition: 0.2s;
+  background-color: #fff;
+}
+
+.input-box:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25);
+}
+
+/* Tombol Kirim */
+.btn-submit {
+  width: 100%;
+  background-color: #1f2937;
+  color: white;
+  font-weight: 600;
+  padding: 0.6rem 0;
+  border-radius: 0.5rem;
+  transition: 0.3s ease;
+  font-size: 0.95rem;
+}
+
+.btn-submit:hover {
+  background-color: #111827;
+}
